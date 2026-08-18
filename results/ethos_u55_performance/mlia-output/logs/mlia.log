@@ -1,0 +1,110 @@
+2026-08-18 12:10:44,781 - mlia.cli.main - INFO - ML Inference Advisor 0.9.2
+2026-08-18 12:10:44,784 - mlia.cli.main - INFO - 
+The target profile (.toml) is copied to the output directory: results/ethos_u55_performance/mlia-output
+2026-08-18 12:10:44,786 - mlia.core.handlers - INFO - 
+--- ML Inference Advisor started -----------------------------------------------
+2026-08-18 12:10:44,787 - mlia.core.reporting - INFO - Target information:
+  Target                                                     ethos-u55
+  MAC                                                              256
+
+  Memory mode                                              Shared_Sram
+    Const mem area                                                Axi1
+    Arena mem area                                                Axi0
+    Cache mem area                                                Axi0
+
+  System config                            Ethos_U55_High_End_Embedded
+    Accelerator clock                                   500,000,000 Hz
+    AXI0 port                                                     Sram
+    AXI1 port                                             OffChipFlash
+
+    Memory area settings:
+      Sram:
+        Clock scales                                               1.0
+        Burst length                                          32 bytes
+        Read latency                                         32 cycles
+        Write latency                                        32 cycles
+
+      OffChipFlash:
+        Clock scales                                             0.125
+        Burst length                                         128 bytes
+        Read latency                                         64 cycles
+        Write latency                                        64 cycles
+2026-08-18 12:10:44,788 - mlia.core.handlers - INFO - 
+--- Model Analysis -------------------------------------------------------------
+2026-08-18 12:10:44,792 - mlia.utils.logging - INFO - Getting the memory usage metrics ...
+2026-08-18 12:10:44,813 - mlia.utils.logging - INFO - Done
+2026-08-18 12:10:44,814 - mlia.core.handlers - INFO - 
+--- Model Analysis Results -----------------------------------------------------
+2026-08-18 12:10:44,828 - mlia.core.reporting - INFO - 
+Performance metrics:
+┌─────────────────────┬──────────────┬──────┐
+│ Metric              │ Value        │ Unit │
+╞═════════════════════╪══════════════╪══════╡
+│ SRAM used           │        17.89 │ KiB  │
+├─────────────────────┼──────────────┼──────┤
+│ Off-chip flash used │        98.84 │ KiB  │
+└─────────────────────┴──────────────┴──────┘
+IMPORTANT: The performance figures above refer to NPU only
+
+Layer-Wise Metrics:
+┌──────┬──────┬──────┬──────┬──────┬──────┬──────┬──────┬─────┬──────┬─────┐
+│      │      │      │      │      │      │      │      │     │      │ MAC │
+│ Lay… │ TFL… │ SRAM │ OP   │ NPU  │ SRAM │ DRAM │ OnF… │ Of… │ MAC  │ Ut… │
+│ Name │ Ope… │ Usa… │ Cyc… │ Cyc… │ AC   │ AC   │ AC   │ AC  │ Cou… │ (%) │
+╞══════╪══════╪══════╪══════╪══════╪══════╪══════╪══════╪═════╪══════╪═════╡
+│ mod… │ Con… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ .ma… │      │      │      │      │      │      │      │     │      │     │
+│ olu… │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Con… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ .ma… │      │      │      │      │      │      │      │     │      │     │
+│ olu… │      │      │      │      │      │      │      │     │      │     │
+│ (1)  │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Max… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ 2d   │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Con… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ tf.… │      │      │      │      │      │      │      │     │      │     │
+│ con… │      │      │      │      │      │      │      │     │      │     │
+│ t_61 │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Con… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ tf.… │      │      │      │      │      │      │      │     │      │     │
+│ con… │      │      │      │      │      │      │      │     │      │     │
+│ t_61 │      │      │      │      │      │      │      │     │      │     │
+│ (1)  │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Max… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ ol2d │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ #56  │ Tra… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Tra… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ ran… │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Ful… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ mod… │      │      │      │      │      │      │      │     │      │     │
+│ tf.… │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ mod… │ Ful… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+│ mod… │      │      │      │      │      │      │      │     │      │     │
+│ tf.… │      │      │      │      │      │      │      │     │      │     │
+│ (1)  │      │      │      │      │      │      │      │     │      │     │
+├──────┼──────┼──────┼──────┼──────┼──────┼──────┼──────┼─────┼──────┼─────┤
+│ Par… │ Ful… │    … │    … │    … │    … │    … │    … │   … │    … │   … │
+└──────┴──────┴──────┴──────┴──────┴──────┴──────┴──────┴─────┴──────┴─────┘
+2026-08-18 12:10:44,829 - mlia.core.handlers - INFO - 
+--- Advice Generation ----------------------------------------------------------
+2026-08-18 12:10:44,831 - mlia.core.reporting - INFO -  1  You can improve the inference time by using only operators that are     
+    supported by the NPU.                                                   
+    Try running the following command to verify that:                       
+    mlia check models/model.tflite --target-profile ethos-u55-256
+
+ 2  Check if you can improve the performance by applying tooling techniques 
+    to your model.                                                          
+    Note: you will need a Keras model for that.                             
+    For example: mlia optimize /path/to/keras_model --pruning --clustering  
+    --pruning-target 0.5 --clustering-target 32                             
+    For more info: mlia optimize --help
+2026-08-18 12:10:44,832 - mlia.cli.main - INFO - This execution of MLIA used output directory: results/ethos_u55_performance/mlia-output

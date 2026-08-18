@@ -1,0 +1,12 @@
+Original Operator,NNG Operator,Target,Staging Usage,Peak% (Staging),Op Cycles,Network% (cycles),NPU,SRAM AC,DRAM AC,OnFlash AC,OffFlash AC,MAC Count,Network% (MAC),Util% (MAC),Name
+Conv2D,Conv2D,NPU,13760,75.10917030567686,6962,5.855833123054925,6962,2386,0,0,912,112896,9.939148073022313,6.334386670496984,model/tf.nn.relu/Relu;model/tf.math.add/Add;model/tf.nn.convolution/convolution;Const_81
+Conv2D,Relu,NPU,0,0.0,0,0.0,0,0,0,0,0,0,0.0,100,model/tf.nn.relu/Relu;model/tf.math.add/Add;model/tf.nn.convolution/convolution;Const_81
+MaxPool,MaxPool,NPU,15680,85.58951965065502,5216,4.387248717301707,5216,2184,0,0,0,12544,1.104349785891368,0.9394171779141104,model/tf.nn.max_pool2d/MaxPool2d
+Conv2D,Conv2D,NPU,14704,80.26200873362446,6336,5.3292959878879635,6336,2482,0,0,2656,903168,79.5131845841785,55.68181818181818,model/tf.nn.relu_1/Relu;model/tf.math.add_1/Add;model/tf.nn.convolution_1/convolution;Const_61
+Conv2D,Relu,NPU,0,0.0,0,0.0,0,0,0,0,0,0,0.0,100,model/tf.nn.relu_1/Relu;model/tf.math.add_1/Add;model/tf.nn.convolution_1/convolution;Const_61
+MaxPool,MaxPool,NPU,7840,42.79475982532751,2732,2.2979224493229036,2732,1176,0,0,0,6272,0.552174892945684,0.8967789165446559,model/tf.nn.max_pool2d_1/MaxPool2d
+Transpose,Transpose,NPU,3136,17.117903930131003,588,0.4945748170577845,424,588,0,0,0,0,0.0,0.0,#56
+Transpose,Transpose,NPU,3136,17.117903930131003,1568,1.3188661788207587,816,1568,0,0,0,0,0.0,0.0,model/tf.compat.v1.transpose/transpose
+FullyConnected,FullyConnected,NPU,1632,8.908296943231441,94608,79.57607872823618,15796,204,0,0,94608,100352,8.834798287130944,0.4143412819211906,model/tf.linalg.matmul/MatMul;model/tf.nn.relu_2/Relu;model/tf.__operators__.add/AddV2
+FullyConnected,Relu,NPU,0,0.0,0,0.0,0,0,0,0,0,0,0.0,100,model/tf.linalg.matmul/MatMul;model/tf.nn.relu_2/Relu;model/tf.__operators__.add/AddV2
+FullyConnected,FullyConnected,NPU,80,0.4366812227074236,880,0.7401799983177727,236,10,0,0,880,640,0.05634437683119225,0.2840909090909091,PartitionedCall:0_int8

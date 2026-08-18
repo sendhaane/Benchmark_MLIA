@@ -1,0 +1,81 @@
+2026-08-18 12:14:20,870 - mlia.cli.main - INFO - ML Inference Advisor 0.9.2
+2026-08-18 12:14:20,872 - mlia.cli.main - INFO - 
+The target profile (.toml) is copied to the output directory: results/ethos_u55_compatibility/mlia-output
+2026-08-18 12:14:20,875 - mlia.core.handlers - INFO - 
+--- ML Inference Advisor started -----------------------------------------------
+2026-08-18 12:14:20,877 - mlia.core.reporting - INFO - Target information:
+  Target                                                     ethos-u55
+  MAC                                                              256
+
+  Memory mode                                              Shared_Sram
+    Const mem area                                                Axi1
+    Arena mem area                                                Axi0
+    Cache mem area                                                Axi0
+
+  System config                            Ethos_U55_High_End_Embedded
+    Accelerator clock                                   500,000,000 Hz
+    AXI0 port                                                     Sram
+    AXI1 port                                             OffChipFlash
+
+    Memory area settings:
+      Sram:
+        Clock scales                                               1.0
+        Burst length                                          32 bytes
+        Read latency                                         32 cycles
+        Write latency                                        32 cycles
+
+      OffChipFlash:
+        Clock scales                                             0.125
+        Burst length                                         128 bytes
+        Read latency                                         64 cycles
+        Write latency                                        64 cycles
+2026-08-18 12:14:20,877 - mlia.core.handlers - INFO - 
+--- Model Analysis -------------------------------------------------------------
+2026-08-18 12:14:20,879 - mlia.utils.logging - INFO - Checking operator compatibility ...
+2026-08-18 12:14:20,884 - mlia.utils.logging - INFO - Done
+2026-08-18 12:14:20,884 - mlia.core.handlers - INFO - 
+--- Model Analysis Results -----------------------------------------------------
+2026-08-18 12:14:20,889 - mlia.core.reporting - INFO - Operators:
+┌───┬────────────────────────────────┬─────────────────┬───────────┬──────────────────────────────────────┐
+│ # │ Operator name                  │ Operator type   │ Placement │ Notes                                │
+╞═══╪════════════════════════════════╪═════════════════╪═══════════╪══════════════════════════════════════╡
+│ 1 │ model/tf.nn.relu/Relu;model/tf │ CONV_2D         │ NPU       │                                      │
+│   │ .math.add/Add;model/tf.nn.conv │                 │           │                                      │
+│   │ olution/convolution;Const_81   │                 │           │                                      │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 2 │ model/tf.nn.max_pool2d/MaxPool │ MAX_POOL_2D     │ NPU       │                                      │
+│   │ 2d                             │                 │           │                                      │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 3 │ model/tf.nn.relu_1/Relu;model/ │ CONV_2D         │ NPU       │                                      │
+│   │ tf.math.add_1/Add;model/tf.nn. │                 │           │                                      │
+│   │ convolution_1/convolution;Cons │                 │           │                                      │
+│   │ t_61                           │                 │           │                                      │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 4 │ model/tf.nn.max_pool2d_1/MaxPo │ MAX_POOL_2D     │ NPU       │                                      │
+│   │ ol2d                           │                 │           │                                      │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 5 │ model/tf.compat.v1.transpose/t │ TRANSPOSE       │ CPU       │ * Input(s), Output and Weight        │
+│   │ ranspose                       │                 │           │ tensors must have quantization       │
+│   │                                │                 │           │ parameters                           │
+│   │                                │                 │           │ * Op has tensors with missing        │
+│   │                                │                 │           │ quantization parameters: model/tf.c  │
+│   │                                │                 │           │ ompat.v1.transpose/transpose/perm    │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 6 │ model/flatten/Reshape;model/tf │ RESHAPE         │ NPU       │                                      │
+│   │ .reshape/Reshape               │                 │           │                                      │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 7 │ model/tf.linalg.matmul/MatMul; │ FULLY_CONNECTED │ NPU       │                                      │
+│   │ model/tf.nn.relu_2/Relu;model/ │                 │           │                                      │
+│   │ tf.__operators__.add/AddV2     │                 │           │                                      │
+├───┼────────────────────────────────┼─────────────────┼───────────┼──────────────────────────────────────┤
+│ 8 │ PartitionedCall:0_int8         │ FULLY_CONNECTED │ NPU       │                                      │
+└───┴────────────────────────────────┴─────────────────┴───────────┴──────────────────────────────────────┘
+Operators statistics:
+  Number of operators                                        8
+  Number of NPU supported operators                          7
+  Unsupported ops ratio                                    12%
+2026-08-18 12:14:20,890 - mlia.core.handlers - INFO - 
+--- Advice Generation ----------------------------------------------------------
+2026-08-18 12:14:20,892 - mlia.core.reporting - INFO -  1  You have 12% of operators that cannot be placed on the NPU.                                                               
+    For better performance, please review the reasons reported in the table, and adjust the model accordingly where possible.
+2026-08-18 12:14:20,893 - mlia.cli.main - INFO - This execution of MLIA used output directory: results/ethos_u55_compatibility/mlia-output

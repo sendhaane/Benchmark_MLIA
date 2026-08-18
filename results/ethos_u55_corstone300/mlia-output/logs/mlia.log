@@ -1,0 +1,67 @@
+2026-08-18 14:15:34,851 - mlia.cli.main - INFO - ML Inference Advisor 0.9.2
+2026-08-18 14:15:34,851 - mlia.cli.main - INFO - 
+The target profile (.toml) is copied to the output directory: results/ethos_u55_corstone300/mlia-output
+2026-08-18 14:15:34,854 - mlia.core.handlers - INFO - 
+--- ML Inference Advisor started -----------------------------------------------
+2026-08-18 14:15:34,857 - mlia.core.reporting - INFO - Target information:
+  Target                                                     ethos-u55
+  MAC                                                              256
+
+  Memory mode                                              Shared_Sram
+    Const mem area                                                Axi1
+    Arena mem area                                                Axi0
+    Cache mem area                                                Axi0
+
+  System config                            Ethos_U55_High_End_Embedded
+    Accelerator clock                                   500,000,000 Hz
+    AXI0 port                                                     Sram
+    AXI1 port                                             OffChipFlash
+
+    Memory area settings:
+      Sram:
+        Clock scales                                               1.0
+        Burst length                                          32 bytes
+        Read latency                                         32 cycles
+        Write latency                                        32 cycles
+
+      OffChipFlash:
+        Clock scales                                             0.125
+        Burst length                                         128 bytes
+        Read latency                                         64 cycles
+        Write latency                                        64 cycles
+2026-08-18 14:15:34,857 - mlia.core.handlers - INFO - 
+--- Model Analysis -------------------------------------------------------------
+2026-08-18 14:15:34,863 - mlia.utils.logging - INFO - Getting the performance metrics for 'corstone-300' ...
+2026-08-18 14:15:34,864 - mlia.target.ethos_u.performance - INFO - WARNING: This task may require several minutes (press ctrl-c to interrupt)
+2026-08-18 14:15:36,320 - mlia.utils.logging - INFO - Done
+2026-08-18 14:15:36,320 - mlia.core.handlers - INFO - 
+--- Model Analysis Results -----------------------------------------------------
+2026-08-18 14:15:36,324 - mlia.core.reporting - INFO - 
+Performance metrics:
+┌────────────────────────────────┬──────────────┬────────┐
+│ Metric                         │ Value        │ Unit   │
+╞════════════════════════════════╪══════════════╪════════╡
+│ NPU active cycles              │       47,512 │ cycles │
+├────────────────────────────────┼──────────────┼────────┤
+│ NPU idle cycles                │          553 │ cycles │
+├────────────────────────────────┼──────────────┼────────┤
+│ NPU total cycles               │       48,065 │ cycles │
+├────────────────────────────────┼──────────────┼────────┤
+│ NPU AXI0 RD data beat received │        5,363 │ beats  │
+├────────────────────────────────┼──────────────┼────────┤
+│ NPU AXI0 WR data beat written  │        6,802 │ beats  │
+├────────────────────────────────┼──────────────┼────────┤
+│ NPU AXI1 RD data beat received │       12,910 │ beats  │
+└────────────────────────────────┴──────────────┴────────┘
+IMPORTANT: The performance figures above refer to NPU only
+2026-08-18 14:15:36,325 - mlia.core.handlers - INFO - 
+--- Advice Generation ----------------------------------------------------------
+2026-08-18 14:15:36,327 - mlia.core.reporting - INFO -  1  You can improve the inference time by using only operators that are supported by the NPU. 
+    Try running the following command to verify that:                                         
+    mlia check models/model.tflite --target-profile ethos-u55-256
+
+ 2  Check if you can improve the performance by applying tooling techniques to your model.                             
+    Note: you will need a Keras model for that.                                                                        
+    For example: mlia optimize /path/to/keras_model --pruning --clustering --pruning-target 0.5 --clustering-target 32 
+    For more info: mlia optimize --help
+2026-08-18 14:15:36,327 - mlia.cli.main - INFO - This execution of MLIA used output directory: results/ethos_u55_corstone300/mlia-output
